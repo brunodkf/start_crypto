@@ -59,20 +59,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt">
-      <Script id="facebook-pixel" strategy="afterInteractive">
-        {`
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '692737836983667');
-fbq('track', 'PageView');
-          `}
-      </Script>
+      <head>
+       <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-XXK950GD8T"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="ga4-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-XXK950GD8T');
+            `,
+          }}
+        />
+      </head>
       <body
         className={`${exo2.variable} ${montserrat.variable} antialiased text-branco overflow-x-clip`}
       >
