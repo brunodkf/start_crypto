@@ -24,7 +24,7 @@ export const Price = () => {
           <p className="text-gray-400 line-through text-sm mt-6">De R$ 599,00</p>
           <p className="uppercase text-sm text-gray-300">Por apenas</p>
 
-          <p className="text-6xl font-bold text-yellow-400 my-4">R$ 147</p>
+          <p className="text-6xl font-bold text-yellow-400 my-4">R$ 97</p>
 
           <ul className="text-sm text-gray-200 space-y-1 mb-6">
             <li>✔️ Acesso vitalício</li>
