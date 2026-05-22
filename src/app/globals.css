@@ -4,10 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-amarelo: #FFA000;
-  --color-verde: #0F725C;
-  --color-branco: #EDEDED;
-  --color-preto: #1e1e1e;
+  --color-verde: #0EB8A0;
+  --color-verde-dark: #0A9280;
+  --color-amarelo: #F59E0B;
+  --color-amarelo-bright: #FCD34D;
+  --color-branco: #E8F0FF;
+  --color-preto: #020C1B;
   --color-azul: #041832;
 }
 
@@ -53,82 +55,63 @@
 
 @layer utilities {
   .bg-global {
-    background: #041832;
-    background: linear-gradient(180deg, rgba(4, 24, 50, 1) 0%, #01080e 100%);
+    background: #020C1B;
+    background: linear-gradient(180deg, #020C1B 0%, #010810 100%);
   }
 
   .glass {
-    background: #cecece26;
-    backdrop-filter: blur(1px);
-    -webkit-backdrop-filter: blur(1px);
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-
-}
-
-.logo{
-  filter: invert(0);
-}
-
-.cardCoin::before {
-  content: '';
-  width: 100%;
-  height: 1px;
-  background-color: #ffffff11;
-  position: absolute;
-  bottom: -8px;
-}
-
-.benefits__list--item::before {
-  content: '';
-  width: 2px;
-  height: 100%;
-  border-radius: 20px;
-  position: absolute;
-  display: block;
-  top: 0;
-  /* background-color: #009474; */
-  background-color: #c5aa0f;
-}
-
-.testimonials {
-  padding-top: 3em !important;
 }
 
 /* Swiper Styles */
-
 .swiper-pagination {
   position: relative !important;
-  margin-top: 2em !important;
+  margin-top: 2.5em !important;
 }
 
 .swiper-pagination-bullet {
-  width: 11px !important;
-  height: 11px !important;
-  background: #cbcbcb !important;
+  width: 8px !important;
+  height: 8px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  opacity: 1 !important;
 }
 
 .swiper-pagination-bullet-active {
-  background-color: #facc15 !important;
+  background-color: #F59E0B !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+  transition: width 0.3s ease !important;
 }
 
 .swiper-slide {
   height: auto !important;
-  background-color: #cecece26;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
 }
 
 .swiper-slide-active {
-  background-color: #cecece26;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(14, 184, 160, 0.15) !important;
 }
 
 .swiper-slide-shadow-right {
-  background-image: linear-gradient(to left, #cecece26, #00000000) !important;
-  border-radius: 10px;
+  background-image: linear-gradient(to left, rgba(2, 12, 27, 0.4), transparent) !important;
+  border-radius: 16px !important;
 }
 
 .swiper-slide-shadow-left {
-  background-image: linear-gradient(to right, #cecece26, #00000000) !important;
-  border-radius: 10px;
+  background-image: linear-gradient(to right, rgba(2, 12, 27, 0.4), transparent) !important;
+  border-radius: 16px !important;
+}
+
+.testimonials {
+  padding-top: 2em !important;
 }
 
 :root {

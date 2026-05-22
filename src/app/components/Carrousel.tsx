@@ -2,9 +2,8 @@
 
 import React from 'react'
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, EffectCoverflow, Autoplay } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/effect-coverflow";
 import "swiper/css/autoplay";
 import 'swiper/css/pagination';
 
@@ -28,52 +27,68 @@ export function Carrousel({ depoimentos }: DepoimentosProps) {
             loop={true}
             pagination={{ clickable: true }}
             autoplay={{
-                delay: 3000,
+                delay: 4000,
                 disableOnInteraction: false,
             }}
             breakpoints={{
                 0: {
                     slidesPerView: 1,
-                    spaceBetween: 10,
+                    spaceBetween: 16,
                 },
                 640: {
-                    slidesPerView: 1.2,
+                    slidesPerView: 1.3,
                     spaceBetween: 20,
                 },
                 768: {
-                    slidesPerView: 3,
-                    spaceBetween: 30,
+                    slidesPerView: 2.4,
+                    spaceBetween: 24,
                 },
                 1024: {
                     slidesPerView: 3,
-                    spaceBetween: 40,
+                    spaceBetween: 28,
                 },
             }}
-            modules={[Navigation, Pagination, EffectCoverflow, Autoplay]}
-            className="testimonials w-full h-full mt-5 pt-12"
+            modules={[Navigation, Pagination, Autoplay]}
+            className="testimonials w-full mt-10"
         >
             {depoimentos.map((item, index) => (
                 <SwiperSlide
                     key={index}
-                    className="w-full min-h-[320px] mb-4 p-4 flex flex-col items-center  text-start text-white rounded-xl shadow-lg relative "
+                    className="min-h-[280px] p-6 flex flex-col text-start text-white relative"
                 >
-
-                    <MdOutlineFormatQuote className='text-yellow-300 text-6xl' />
-
-                    <p>⭐⭐⭐⭐⭐</p>
-
-                    <p className='text-base py-4'>{ ` " ${item.text } " ` } </p>
-
-                    <div className=' flex items-center gap-4'>
-                        <div className="bg-amarelo p-2 px-3 rounded-4xl">
-                            <h3 className='text-2xl font-extrabold uppercase'>{item.name[0]}</h3>
+                    {/* Top: quote icon + stars */}
+                    <div className="flex items-start justify-between mb-5">
+                        <MdOutlineFormatQuote className='text-amarelo text-4xl opacity-60' />
+                        <div className="flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                                <span key={i} className="text-amarelo text-sm leading-none">★</span>
+                            ))}
                         </div>
+                    </div>
 
-                        <div className="">
-                            <h3 className="text-2xl font-exo2 font-semibold tracking-wide">
+                    {/* Quote text */}
+                    <p className='text-white/75 text-sm leading-relaxed flex-1 mb-6'>
+                        &ldquo;{item.text}&rdquo;
+                    </p>
+
+                    {/* Author */}
+                    <div className='flex items-center gap-3'>
+                        <div
+                            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                            style={{
+                                background: 'rgba(245,158,11,0.12)',
+                                border: '1px solid rgba(245,158,11,0.25)',
+                            }}
+                        >
+                            <span className='text-amarelo text-sm font-extrabold uppercase'>
+                                {item.name[0]}
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="text-sm font-bold font-exo2 text-white">
                                 {item.name}
                             </h3>
-                            <p> {item.role}</p>
+                            <p className='text-white/50 text-xs'>{item.role}</p>
                         </div>
                     </div>
                 </SwiperSlide>

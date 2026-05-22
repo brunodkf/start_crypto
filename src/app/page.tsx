@@ -1,6 +1,4 @@
-
 import { Banner } from "@/app/components/Banner";
-import CoinList from "./components/CoinList";
 import Introduction from "./components/Introduction";
 import { Navbar } from "./components/Navbar";
 import Benefit from "./components/Benefit";
@@ -16,15 +14,14 @@ export default function Home() {
     <main className="w-full h-full bg-global font-montserrat relative">
       <Navbar />
       <Banner />
-      <CoinList/>
       <Introduction />
-      <Benefit/>
-      <Price/>
-      <Feedbacks/>
-      <About/>
-      <CallToAction/>
-      <Footer/>
-      <BackToTop/>
+      <Benefit />
+      <Price />
+      <Feedbacks />
+      <About />
+      <CallToAction />
+      <Footer />
+      <BackToTop />
     </main>
   );
 }

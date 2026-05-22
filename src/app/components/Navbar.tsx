@@ -3,99 +3,135 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSmoothScroll } from '../hooks/useSmothScroll'
-import { FiMenu } from "react-icons/fi";
-import { useState } from 'react';
-
-import { motion } from 'framer-motion';
+import { FiMenu, FiX } from "react-icons/fi";
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface ItemMenu {
-    name: string,
-    link: string
+    name: string;
+    link: string;
 }
-
 
 export const Navbar = () => {
+    const scrollToSection = useSmoothScroll(-80);
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
-    const scrollToSection = useSmoothScroll(-60);
-
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 50);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const menuItems: ItemMenu[] = [
-        {
-            name: 'Início',
-            link: 'home'
-        },
-        {
-            name: 'Benefícios',
-            link: 'benefit'
-        },
-        {
-            name: 'Sobre',
-            link: 'about'
-        },
-        {
-            name: 'Depoimentos',
-            link: 'feedbacks'
-        },
-    ]
-
-    const [isOpen, setIsOpen] = useState(false);
+        { name: 'Início', link: 'home' },
+        { name: 'Benefícios', link: 'benefit' },
+        { name: 'Sobre', link: 'about' },
+        { name: 'Depoimentos', link: 'feedbacks' },
+    ];
 
     return (
-        <nav className='w-full p-4 absolute z-50'>
-            <div className="container flex items-center justify-between m-auto">
+        <>
+            <nav className={`w-full fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+                scrolled
+                    ? 'bg-[#020C1B]/90 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20'
+                    : 'bg-transparent'
+            }`}>
+                <div className="container flex items-center justify-between m-auto py-4 px-4">
+                    <Link href="/" className="flex items-center gap-2">
+                        <Image
+                            src='/logo.webp'
+                            alt="StartCrypto"
+                            className="max-w-10 brightness-0 invert"
+                            width={40}
+                            height={40}
+                        />
+                        <span className='text-branco font-exo2 font-bold text-xl tracking-wide'>StartCrypto</span>
+                    </Link>
 
-                <div className="flex items-center z-10">
-                    <Image  src='/logo.webp' alt="Logo Image" className="logo max-w-16 brightness-0 dark:filter-none" width={100} height={50} />
-                    <p className='text-branco font-exo2 font-bold text-2xl'>StartCrypto</p>
-                </div>
-
-
-                <ul className='hidden lg:flex items-center gap-6 text-sm tracking-wide font-semibold'>
-                    {
-                        menuItems.map((item, index) => (
-                            <li key={index} className='hover:text-verde transition-colors'>
-                                <Link href={item.link} onClick={(e) => scrollToSection(e, `${item.link}`)}>{item.name}</Link>
-                            </li>
-                        ))
-                    }
-
-                    <Link href={"#"} onClick={(e) => scrollToSection(e, `cta`)} className='bg-green-800 p-2 rounded text-branco text-[12px] uppercase font-semibold tracking-wider transition-all hover:bg-green-900'> Compre agora !</Link>
-                </ul>
-
-                <FiMenu className='lg:hidden text-verde text-4xl cursor-pointer z-50' aria-label="Open Menu" onClick={() => setIsOpen(!isOpen)} />
-
-                <motion.div
-                    className={`fixed top-0 right-0 w-full h-screen dark:text-branco bg-[#01080e]
-                        transform ${isOpen ? "-translate-x-0" : "translate-x-full"}
-                        transition-transform duration-300 ease-in-out`}
-                >
-                    <ul className="flex flex-col items-center justify-center h-full gap-8 text-lg font-medium">
+                    <ul className='hidden lg:flex items-center gap-8 text-sm tracking-wide font-medium'>
                         {menuItems.map((item, index) => (
-                            <motion.li
-                                key={index}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: index * 0.1, duration: 0.4 }}
-                                className="relative group"
-                            >
-                                <Link href={item.link} aria-label={`Ir para ${item.name}`} className='uppercase'
-                                    onClick={(e) => {
-                                        scrollToSection(e, `${item.link}`);
-                                        setIsOpen(false)
-                                    }} >
+                            <li key={index}>
+                                <Link
+                                    href="#"
+                                    onClick={(e) => scrollToSection(e, item.link)}
+                                    className='text-white/60 hover:text-white transition-colors duration-200 relative group py-1'
+                                >
                                     {item.name}
+                                    <span className='absolute -bottom-0.5 left-0 w-0 h-px bg-verde transition-all duration-300 group-hover:w-full' />
                                 </Link>
-
-                            </motion.li>
+                            </li>
                         ))}
-
-                        <Link href={"#"} onClick={(e) => {
-                            scrollToSection(e, `cta`);
-                            setIsOpen(false)
-                        }} className='bg-verde p-4 px-20 mt-6 rounded text-branco hover:bg-green-800'> COMPRE AGORA</Link>
+                        <li>
+                            <Link
+                                href="#"
+                                onClick={(e) => scrollToSection(e, 'price')}
+                                className='bg-verde hover:bg-verde-dark text-white text-xs font-semibold px-5 py-2 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-verde/25 hover:-translate-y-px'
+                            >
+                                Compre agora
+                            </Link>
+                        </li>
                     </ul>
-                </motion.div>
-            </div>
-        </nav>
-    )
-}
+
+                    <button
+                        className='lg:hidden text-verde text-2xl cursor-pointer p-2'
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+                    >
+                        {isOpen ? <FiX /> : <FiMenu />}
+                    </button>
+                </div>
+            </nav>
+
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className='fixed inset-0 z-[49] bg-[#020C1B]/98 backdrop-blur-2xl flex flex-col items-center justify-center'
+                    >
+                        <ul className="flex flex-col items-center gap-8">
+                            {menuItems.map((item, index) => (
+                                <motion.li
+                                    key={index}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index * 0.07 + 0.1, duration: 0.3 }}
+                                >
+                                    <Link
+                                        href="#"
+                                        className='text-white/65 hover:text-white uppercase tracking-[0.2em] text-sm font-medium transition-colors'
+                                        onClick={(e) => {
+                                            scrollToSection(e, item.link);
+                                            setIsOpen(false);
+                                        }}
+                                    >
+                                        {item.name}
+                                    </Link>
+                                </motion.li>
+                            ))}
+                            <motion.li
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: menuItems.length * 0.07 + 0.1, duration: 0.3 }}
+                            >
+                                <Link
+                                    href="#"
+                                    onClick={(e) => {
+                                        scrollToSection(e, 'price');
+                                        setIsOpen(false);
+                                    }}
+                                    className='bg-verde text-white px-12 py-3.5 rounded-xl font-semibold uppercase tracking-wider text-sm hover:bg-verde-dark transition-colors'
+                                >
+                                    COMPRE AGORA
+                                </Link>
+                            </motion.li>
+                        </ul>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </>
+    );
+};
